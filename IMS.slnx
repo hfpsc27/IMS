@@ -1,3 +1,8 @@
 <Solution>
+  <Folder Name="/IMS.Plugins/">
+    <Project Path="IMS.Plugins/IMS.Plugins.InMemory/IMS.Plugins.InMemory.csproj" Id="87731724-d084-477f-ac1d-049b443db65d" />
+  </Folder>
+  <Project Path="IMS.CoreBusiness/IMS.CoreBusiness.csproj" Id="31b4ed79-870d-446b-8762-e2b6a8503b7d" />
+  <Project Path="IMS.UseCases/IMS.UseCases.csproj" Id="33cee246-7aee-4a9a-b745-6c108deb5657" />
   <Project Path="IMS.WebApp/IMS.WebApp.csproj" />
 </Solution>

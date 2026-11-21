@@ -1,9 +1,14 @@
+using IMS.Plugins.InMemory;
+using IMS.UseCases.PlugInInterfaces;
 using IMS.WebApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents();
+
+// My Dependency Injection area
+builder.Services.AddSingleton<IInventoryRepository, InventoryRepository>();
 
 var app = builder.Build();
 

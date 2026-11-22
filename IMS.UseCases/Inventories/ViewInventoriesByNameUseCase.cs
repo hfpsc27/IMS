@@ -1,4 +1,5 @@
 ﻿using IMS.CoreBusiness;
+using IMS.UseCases.Inventories.Interfaces;
 using IMS.UseCases.PlugInInterfaces;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using System.Text;
 
 namespace IMS.UseCases.Inventories;
 
-public class ViewInventoriesByNameUseCase
+public class ViewInventoriesByNameUseCase : IViewInventoriesByNameUseCase
 {
     private readonly IInventoryRepository inventoryRepository;
 

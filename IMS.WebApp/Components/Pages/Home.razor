@@ -1,7 +1,28 @@
 ﻿@page "/"
+@using IMS.CoreBusiness
+@using IMS.UseCases.Inventories.Interfaces
 
-<PageTitle>Home</PageTitle>
+@inject IViewInventoriesByNameUseCase viewInventoriesByNameUseCase
 
-<h1>Hello, world!</h1>
+<PageTitle>Test page</PageTitle>
 
-Welcome to your new app.
+@if (inventories is not null && inventories.Count() > 0)
+{
+    <ul>
+        
+        @foreach (var item in inventories)
+        {
+            <li>@item.Name</li>
+        }
+
+    </ul>
+}
+
+@code {
+    private List<Inventory>? inventories;
+
+    protected override async Task OnInitializedAsync()
+    {
+        inventories = (await viewInventoriesByNameUseCase.ExecuteAsync()).ToList();
+    }
+}

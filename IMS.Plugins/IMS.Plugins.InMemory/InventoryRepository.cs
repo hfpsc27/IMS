@@ -18,6 +18,21 @@ public class InventoryRepository : IInventoryRepository
         };
     }
 
+    public Task AddInventoryAsync(Inventory inventory)
+    {
+        if (_inventories.Any(i => i.Name.Equals(inventory.Name, StringComparison.OrdinalIgnoreCase)))
+        {
+            return Task.CompletedTask;
+        }
+
+        var maxId = _inventories.Any() ? _inventories.Max(i => i.InventoryId) : 0;
+        inventory.InventoryId = maxId + 1;
+
+        _inventories.Add(inventory);
+
+        return Task.CompletedTask;
+    }
+
     public async Task<IEnumerable<Inventory>> GetInventoriesByNameAsync(string name)
     {
         if (string.IsNullOrEmpty(name))

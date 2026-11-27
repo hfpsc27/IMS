@@ -6,7 +6,7 @@
 
 <PageTitle>Test page</PageTitle>
 
-@if (inventories is not null && inventories.Count() > 0)
+@* @if (inventories is not null && inventories.Count() > 0)
 {
     <ul>
         
@@ -16,13 +16,13 @@
         }
 
     </ul>
-}
+} *@
 
 @code {
-    private List<Inventory>? inventories;
+    // private List<Inventory>? inventories;
 
-    protected override async Task OnInitializedAsync()
-    {
-        inventories = (await viewInventoriesByNameUseCase.ExecuteAsync()).ToList();
-    }
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     inventories = (await viewInventoriesByNameUseCase.ExecuteAsync()).ToList();
+    // }
 }

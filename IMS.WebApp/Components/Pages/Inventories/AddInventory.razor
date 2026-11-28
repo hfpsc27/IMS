@@ -1,0 +1,47 @@
+﻿@page "/inventories/add-inventory"
+@using IMS.CoreBusiness
+@using IMS.UseCases.Inventories.Interfaces
+
+@inject IAddInventoryUseCase AddInventoryUseCase
+@inject NavigationManager NavigationManager
+
+<h3>Add Inventory</h3>
+<RenderTypeComponent RenderMode="SSR - Server Side Rendering" />
+
+<EditForm Model="inventory" FormName="AddInventoryForm" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="form-group">
+        <label for="name">Name</label>
+        <InputText id="name" class="form-control" @bind-Value="inventory.Name" />
+        <ValidationMessage For="@(() => inventory.Name)" />
+    </div>
+
+    <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <InputNumber id="quantity" class="form-control" @bind-Value="inventory.Quantity" />
+        <ValidationMessage For="@(() => inventory.Quantity)" />
+    </div>
+
+    <div class="form-group">
+        <label for="price">Price</label>
+        <InputNumber id="price" class="form-control" @bind-Value="inventory.Price" />
+        <ValidationMessage For="@(() => inventory.Price)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Inventory</button>
+    &nbsp;
+    <a href="/inventories" class="btn btn-secondary">Cancel</a>
+</EditForm>
+
+@code {
+    [SupplyParameterFromForm]
+    private Inventory inventory { get; set; } = new Inventory();
+
+    private async Task Save()
+    {
+        await AddInventoryUseCase.ExecuteAsync(inventory);
+        NavigationManager.NavigateTo("/inventories");
+    }
+}

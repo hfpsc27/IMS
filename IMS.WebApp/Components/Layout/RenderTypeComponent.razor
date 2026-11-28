@@ -1,0 +1,17 @@
+﻿@if (Ssr == true)
+{
+    <div class="alert alert-success">Render <strong>@(!String.IsNullOrEmpty(RenderMode) ? RenderMode : "Unknown")</strong></div>
+}
+else
+{
+    <div class="alert alert-info">Render <strong>@(!String.IsNullOrEmpty(RenderMode) ? RenderMode : "Unknown")</strong></div>
+}   
+
+@code {
+    [Parameter]
+    public string RenderMode { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool Ssr { get; set; } = true;
+}
+

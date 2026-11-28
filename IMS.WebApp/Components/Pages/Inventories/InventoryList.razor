@@ -1,11 +1,14 @@
-﻿@page "/inventory"
+﻿@page "/inventories"
 @using IMS.WebApp.Components.Controls
 
 <h3>Lista de inventário</h3>
+<RenderTypeComponent RenderMode="SSR - Server Side Rendering" />
 <br />
 
 <InventoryListComponent />
 
-@code {
+<a href="/inventories/add-inventory" class="btn btn-primary">Add Inventory</a>
 
+@code {
+    
 }

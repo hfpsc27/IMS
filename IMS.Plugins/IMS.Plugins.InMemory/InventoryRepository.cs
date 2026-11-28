@@ -33,6 +33,11 @@ public class InventoryRepository : IInventoryRepository
         return Task.CompletedTask;
     }
 
+    public async Task EditInventory(Inventory inventory)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<IEnumerable<Inventory>> GetInventoriesByNameAsync(string name)
     {
         if (string.IsNullOrEmpty(name))

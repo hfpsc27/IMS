@@ -33,9 +33,23 @@ public class InventoryRepository : IInventoryRepository
         return Task.CompletedTask;
     }
 
-    public async Task EditInventory(Inventory inventory)
+    public Task EditInventory(Inventory inventory)
     {
-        throw new NotImplementedException();
+        if (_inventories.Any(x => x.InventoryId != inventory.InventoryId
+                            && x.Name.Equals(inventory.Name, StringComparison.OrdinalIgnoreCase)))
+        {
+            return Task.CompletedTask;
+        }
+
+        var invToEdit = _inventories.FirstOrDefault(i => i.InventoryId == inventory.InventoryId);
+        if (invToEdit != null)
+        {
+            invToEdit.Name = inventory.Name;
+            invToEdit.Quantity = inventory.Quantity;
+            invToEdit.Price = inventory.Price;
+        }
+
+        return Task.CompletedTask;
     }
 
     public async Task<IEnumerable<Inventory>> GetInventoriesByNameAsync(string name)
